@@ -9,18 +9,29 @@
 
 
 * რეგისტრაცია/ავტორიზაცია - email;
-function registerUser(email, password):
+    function registerUser(email, password):
     * გააკეთე მომხმარებლის ანგარიში ელექტრონული ფოსტით და პაროლით
     user = createUser(email, password)
     return user
-* პოსტები - ტექსტური ან სურათით;
-* გააკეთე  პოსტი ტექსტით და optional  სურათით
-function createPost(user, content, image):
-    post = createPostObject(user, content, image)
-    return post
+* პოსტები - ტექსტური ან სურათით
+     * გააკეთე  პოსტი ტექსტით და optional  სურათით
+     function createPost(user, content, image):
+     post = createPostObject(user, content, image)
+     return post
     * განაახლე პოსტი 
     updatePostContent(post, newContent)
-* პოსტების დალაიქება;
+* პოსტების დალაიქება
+    * დაამატეთ მომხმარებლის მოწონება პოსტის მოწონებებს
+     function likePost(user, post):
+    post.addLike(user)
+    * წაშალე მომხმარებლის მოწონება პოსტის მოწონებიდან
+    function unlikePost(user, post):
+    post.removeLike(user)
+
+     * პოსტების მოწონებების ნახვა
+    function displayPostLikes(post):
+    likes = post.getLikes()
+    displayLikes(likes)
 
 * კომენტარები
 function addComment(post, user, comment):
